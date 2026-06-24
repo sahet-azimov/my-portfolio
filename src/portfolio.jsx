@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
+import profilePhoto from "./assets/profile.png";
 
-// —— Fonts injected via style tag ————————————————————————————————————————————
+// ── Fonts injected via style tag ──────────────────────────────────────────────
 const GlobalStyles = () => (
   <style>{`
     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap');
@@ -197,7 +198,7 @@ const GlobalStyles = () => (
   `}</style>
 );
 
-// —— useReveal hook ————————————————————————————————————————————————————————————
+// ── useReveal hook ────────────────────────────────────────────────────────────
 function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
@@ -210,7 +211,7 @@ function useReveal() {
   }, []);
 }
 
-// —— NAV —————————————————————————————————————————————————————————————————————
+// ── NAV ───────────────────────────────────────────────────────────────────────
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -241,10 +242,10 @@ function Nav() {
   );
 }
 
-// —— HERO ————————————————————————————————————————————————————————————————————
+// ── HERO ──────────────────────────────────────────────────────────────────────
 function Hero() {
   const [displayed, setDisplayed] = useState("");
-  const lines = ["Engineering-focused.", "Precision-driven.", "Tool builder."];
+  const lines = ["Curious.", "Detail-oriented.", "Always building."];
   const full = lines.join("  ·  ");
 
   useEffect(() => {
@@ -268,6 +269,7 @@ function Hero() {
       position: "relative",
       overflow: "hidden",
     }}>
+      {/* background grid */}
       <div style={{
         position: "absolute", inset: 0, zIndex: 0,
         backgroundImage: `
@@ -296,9 +298,9 @@ function Hero() {
           animationDelay: "0.25s", opacity: 0, animationFillMode: "forwards",
           marginBottom: "12px",
         }}>
-          Engineering
+          Building
           <br />
-          <span style={{ color: "var(--accent)", fontStyle: "italic" }}>&amp; Design.</span>
+          <span style={{ color: "var(--accent)", fontStyle: "italic" }}>& learning.</span>
         </h1>
 
         <div className="mono fade-up" style={{
@@ -316,8 +318,8 @@ function Hero() {
           fontWeight: 300,
           animationDelay: "0.6s", opacity: 0, animationFillMode: "forwards",
         }}>
-          I build technical tools and engineering-oriented software that make complex tasks
-          cleaner, more visual, and easier to reason about.
+          I'm developing skills in engineering tools, CAD design, and programming —
+          and using them to build small, practical projects that solve real problems.
         </p>
 
         <div className="fade-up" style={{
@@ -329,6 +331,7 @@ function Hero() {
         </div>
       </div>
 
+      {/* bottom scroll hint */}
       <div style={{
         position: "absolute", bottom: "36px", left: "50%", transform: "translateX(-50%)",
         display: "flex", flexDirection: "column", alignItems: "center", gap: "8px",
@@ -341,63 +344,61 @@ function Hero() {
   );
 }
 
-// —— ABOUT ———————————————————————————————————————————————————————————————————
+// ── ABOUT ─────────────────────────────────────────────────────────────────────
 function About() {
   return (
     <section id="about" style={{ padding: "120px 48px", maxWidth: "1100px", margin: "0 auto" }}>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", alignItems: "start" }}>
+        {/* left */}
         <div className="reveal">
           <div className="section-label" style={{ marginBottom: "24px" }}>About</div>
           <h2 className="serif" style={{
             fontSize: "clamp(2rem, 4vw, 3rem)", lineHeight: 1.15,
             letterSpacing: "-0.01em", marginBottom: "32px",
           }}>
-            Precision and<br />
-            <span style={{ color: "var(--accent)", fontStyle: "italic" }}>purpose</span><br />
-            in every build.
+            Learning by<br />
+            <span style={{ color: "var(--accent)", fontStyle: "italic" }}>building</span><br />
+            real things.
           </h2>
+          {/* profile photo */}
           <div style={{
             width: "100%", aspectRatio: "4/3",
             background: "var(--dim)",
             border: "1px solid var(--border)",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            flexDirection: "column", gap: "12px",
+            overflow: "hidden",
           }}>
-            <div style={{
-              width: "64px", height: "64px", borderRadius: "50%",
-              border: "1px solid var(--border2)",
-              display: "flex", alignItems: "center", justifyContent: "center",
-            }}>
-              <span className="serif" style={{ fontSize: "1.4rem", color: "var(--accent)" }}>SA</span>
-            </div>
-            <span className="mono" style={{ fontSize: "0.6rem", letterSpacing: "0.15em", color: "var(--muted)" }}>
-              PHOTO — COMING SOON
-            </span>
+            <img
+              src={profilePhoto}
+              alt="Sahet Azimov"
+              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+            />
           </div>
         </div>
 
+        {/* right */}
         <div className="reveal" style={{ paddingTop: "64px" }}>
           <p style={{ fontSize: "1.05rem", color: "var(--muted)", lineHeight: 1.9, marginBottom: "28px" }}>
-            I work at the intersection of engineering thinking and technical execution —
-            building tools, workflows, and systems that prioritize clarity, structure, and
-            practical value.
+            I'm someone who likes to understand how things work and then build something
+            with that understanding. My interests sit around engineering, design, and
+            writing code that does something useful.
           </p>
           <p style={{ fontSize: "1.05rem", color: "var(--muted)", lineHeight: 1.9, marginBottom: "28px" }}>
-            My focus is on CAD-oriented design, engineering analysis, and software that
-            makes technical work more efficient. I care about clean solutions —
-            ones where every decision has a reason.
+            Right now I'm focused on growing my skills in CAD, programming, and technical
+            problem solving — learning the tools properly and applying them to small
+            projects rather than collecting certificates.
           </p>
           <p style={{ fontSize: "1.05rem", color: "var(--muted)", lineHeight: 1.9, marginBottom: "48px" }}>
-            Based in Ankara, Turkey. Currently building tools that bridge engineering
-            precision with usable, visual software.
+            Based in Ankara, Turkey. I care about clean, functional work, I prefer
+            depth over noise, and I'd rather build a few good things than talk about many.
           </p>
 
+          {/* stats row */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
             {[
-              { label: "Primary Focus",  value: "Engineering Tools" },
-              { label: "Core Stack",     value: "Python · CAD · Web" },
-              { label: "Location",       value: "Ankara, TR" },
-              { label: "Language",       value: "Turkish B2 Certified" },
+              { label: "Focus",     value: "Engineering & Code" },
+              { label: "Learning",  value: "Python · CAD · Web" },
+              { label: "Location",  value: "Ankara, TR" },
+              { label: "Language",  value: "Turkish B2 Certified" },
             ].map((item) => (
               <div key={item.label} style={{ borderTop: "1px solid var(--border)", paddingTop: "16px" }}>
                 <div className="mono" style={{ fontSize: "0.6rem", letterSpacing: "0.15em", color: "var(--accent)", marginBottom: "6px" }}>
@@ -413,7 +414,7 @@ function About() {
   );
 }
 
-// —— PROJECTS ————————————————————————————————————————————————————————————————
+// ── PROJECTS ──────────────────────────────────────────────────────────────────
 function Projects() {
   const realProject = {
     title: "Beam Load Analysis Tool",
@@ -426,18 +427,24 @@ function Projects() {
   return (
     <section id="projects" style={{ padding: "120px 48px", background: "var(--surface)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <div className="reveal" style={{ marginBottom: "64px" }}>
+        <div className="reveal" style={{ marginBottom: "64px", maxWidth: "560px" }}>
           <div className="section-label" style={{ marginBottom: "16px" }}>Projects</div>
-          <h2 className="serif" style={{ fontSize: "clamp(2rem, 4vw, 2.8rem)", letterSpacing: "-0.01em" }}>
-            Selected Work
+          <h2 className="serif" style={{ fontSize: "clamp(2rem, 4vw, 2.8rem)", letterSpacing: "-0.01em", marginBottom: "20px" }}>
+            What I've built
           </h2>
+          <p style={{ fontSize: "0.95rem", color: "var(--muted)", lineHeight: 1.85 }}>
+            This is the start. One real, working project — with more on the way as I keep
+            learning and building.
+          </p>
         </div>
 
         <div className="projects-grid reveal" style={{
           display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1px",
           background: "var(--border)",
         }}>
+          {/* Real project */}
           <div className="project-card" style={{ padding: "36px", background: "var(--bg)" }}>
+            {/* image placeholder */}
             <div style={{
               width: "100%", aspectRatio: "16/9",
               background: "var(--dim)",
@@ -446,6 +453,7 @@ function Projects() {
               display: "flex", alignItems: "center", justifyContent: "center",
               flexDirection: "column", gap: "8px",
             }}>
+              {/* simple waveform icon */}
               <svg width="48" height="28" viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <polyline points="0,14 8,14 12,4 16,24 20,10 24,18 28,6 32,22 36,14 48,14"
                   stroke="var(--accent2)" strokeWidth="1.5" fill="none" strokeLinejoin="round" />
@@ -478,6 +486,7 @@ function Projects() {
             </a>
           </div>
 
+          {/* Coming soon × 2 */}
           {[1, 2].map((n) => (
             <div key={n} className="coming-soon-card" style={{ padding: "36px", background: "var(--bg)" }}>
               <div style={{
@@ -526,22 +535,47 @@ function Projects() {
   );
 }
 
-// —— SKILLS ——————————————————————————————————————————————————————————————————
+// ── SKILLS ────────────────────────────────────────────────────────────────────
 const SKILLS = [
-  { category: "CAD & Design",       items: ["SolidWorks", "AutoCAD", "Technical Drawing", "CAD Workflow"] },
-  { category: "Programming",         items: ["Python", "NumPy", "Matplotlib", "Basic Web Dev"] },
-  { category: "Engineering Methods", items: ["Engineering Calculations", "Structural Analysis", "Load Diagrams"] },
+  {
+    category: "CAD & Design",
+    items: [
+      { name: "SolidWorks",        note: "3D modeling & part design" },
+      { name: "AutoCAD",           note: "2D drafting & layouts" },
+      { name: "Technical Drawing", note: "Reading & producing drawings" },
+    ],
+  },
+  {
+    category: "Programming",
+    items: [
+      { name: "Python",       note: "Scripting & small tools" },
+      { name: "NumPy",        note: "Numerical computation" },
+      { name: "Matplotlib",   note: "Plotting & visualization" },
+      { name: "Web Basics",   note: "HTML, CSS — learning" },
+    ],
+  },
+  {
+    category: "Engineering",
+    items: [
+      { name: "Engineering Calculations", note: "Applied problem solving" },
+      { name: "Structural Analysis",      note: "Beams, loads, reactions" },
+    ],
+  },
 ];
 
 function Skills() {
   return (
     <section id="skills" style={{ padding: "120px 48px" }}>
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <div className="reveal" style={{ marginBottom: "64px" }}>
-          <div className="section-label" style={{ marginBottom: "16px" }}>Skills &amp; Tools</div>
-          <h2 className="serif" style={{ fontSize: "clamp(2rem, 4vw, 2.8rem)", letterSpacing: "-0.01em" }}>
-            Technical Stack
+        <div className="reveal" style={{ marginBottom: "64px", maxWidth: "560px" }}>
+          <div className="section-label" style={{ marginBottom: "16px" }}>Skills & Tools</div>
+          <h2 className="serif" style={{ fontSize: "clamp(2rem, 4vw, 2.8rem)", letterSpacing: "-0.01em", marginBottom: "20px" }}>
+            What I work with
           </h2>
+          <p style={{ fontSize: "0.95rem", color: "var(--muted)", lineHeight: 1.85 }}>
+            An honest snapshot of the tools I use and keep improving at. I'd rather list
+            a few things I actually know than a long wall of logos.
+          </p>
         </div>
 
         <div className="skills-grid reveal" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "40px" }}>
@@ -555,9 +589,14 @@ function Skills() {
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 {group.items.map((item) => (
-                  <div key={item} className="skill-item">
-                    <span style={{ width: "5px", height: "5px", borderRadius: "50%", background: "var(--accent)", flexShrink: 0 }} />
-                    <span style={{ fontSize: "0.85rem" }}>{item}</span>
+                  <div key={item.name} className="skill-item" style={{ alignItems: "flex-start", flexDirection: "column", gap: "4px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                      <span style={{ width: "5px", height: "5px", borderRadius: "50%", background: "var(--accent)", flexShrink: 0 }} />
+                      <span style={{ fontSize: "0.88rem" }}>{item.name}</span>
+                    </div>
+                    <span className="mono" style={{ fontSize: "0.6rem", letterSpacing: "0.04em", color: "var(--muted)", paddingLeft: "15px" }}>
+                      {item.note}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -569,7 +608,7 @@ function Skills() {
   );
 }
 
-// —— CERTIFICATES ————————————————————————————————————————————————————————————
+// ── CERTIFICATES ──────────────────────────────────────────────────────────────
 function Certificates() {
   return (
     <section id="certificates" style={{ padding: "120px 48px", background: "var(--surface)", borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
@@ -607,7 +646,7 @@ function Certificates() {
   );
 }
 
-// —— CONTACT —————————————————————————————————————————————————————————————————
+// ── CONTACT ───────────────────────────────────────────────────────────────────
 function Contact() {
   return (
     <section id="contact" style={{ padding: "120px 48px" }}>
@@ -618,20 +657,21 @@ function Contact() {
             <h2 className="serif" style={{
               fontSize: "clamp(2rem, 4vw, 3rem)", letterSpacing: "-0.01em", lineHeight: 1.15, marginBottom: "24px",
             }}>
-              {"Let's work"}<br />
-              <span style={{ color: "var(--accent)", fontStyle: "italic" }}>together.</span>
+              Let's<br />
+              <span style={{ color: "var(--accent)", fontStyle: "italic" }}>connect.</span>
             </h2>
             <p style={{ fontSize: "0.95rem", color: "var(--muted)", lineHeight: 1.85, maxWidth: "380px" }}>
-              Open to collaboration on engineering tools, technical projects,
-              and anything precision-driven. Reach out through any of the channels below.
+              Open to learning opportunities, technical projects, and good conversations
+              about engineering and code. Feel free to reach out through any of the
+              channels below.
             </p>
           </div>
 
           <div className="reveal" style={{ paddingTop: "8px" }}>
             <div style={{ borderTop: "1px solid var(--border)" }}>
               {[
-                { label: "Email",  value: "sahetazimov@gmail.com",  href: "mailto:sahetazimov@gmail.com" },
-                { label: "GitHub", value: "github.com/sahet-azimov", href: "https://github.com/sahet-azimov" },
+                { label: "Email",  value: "sahetazimov@gmail.com",         href: "mailto:sahetazimov@gmail.com" },
+                { label: "GitHub", value: "github.com/sahet-azimov",        href: "https://github.com/sahet-azimov" },
               ].map((c) => (
                 <a key={c.label} href={c.href} target="_blank" rel="noreferrer" className="contact-link">
                   <span className="mono" style={{ fontSize: "0.6rem", letterSpacing: "0.15em", color: "var(--accent)", minWidth: "56px" }}>
@@ -649,7 +689,7 @@ function Contact() {
   );
 }
 
-// —— FOOTER ——————————————————————————————————————————————————————————————————
+// ── FOOTER ────────────────────────────────────────────────────────────────────
 function Footer() {
   return (
     <footer style={{
@@ -667,7 +707,7 @@ function Footer() {
   );
 }
 
-// —— APP —————————————————————————————————————————————————————————————————————
+// ── APP ───────────────────────────────────────────────────────────────────────
 export default function Portfolio() {
   useReveal();
   return (
